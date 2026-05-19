@@ -24,7 +24,7 @@ function FleetCard({ car, index, onNavigate }) {
             <small>ab / 24h</small>
             CHF {car.pricePerDay.toLocaleString('de-CH')}
           </div>
-          <span className="btn-icon" data-cursor="hover"><ArrowDiag size={14} /></span>
+          <span className="btn-icon"><ArrowDiag size={14} /></span>
         </div>
       </div>
     </article>

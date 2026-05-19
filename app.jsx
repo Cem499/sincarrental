@@ -28,7 +28,6 @@ function App() {
 
   return (
     <React.Fragment>
-      <CustomCursor />
       <Nav view={view} onNavigate={navigate} />
       <main className="page">
         {view === 'landing' && <Landing onNavigate={navigate} />}

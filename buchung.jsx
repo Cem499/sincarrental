@@ -238,7 +238,7 @@ function Stage3({ extras, setExtras, contact, setContact }) {
           ['zusatzfahrer', 'Zusatzfahrer', 'Bis zu 2 zusätzliche Fahrer', 39],
           ['kindersitz', 'Kindersitz', 'Premium Römer / Maxi-Cosi · alle Altersstufen', 19],
         ].map(([k, t, d, p]) => (
-          <label key={k} className="delivery-btn" style={{ display: 'flex', alignItems: 'center', gap: 16, padding: 18, cursor: 'none', justifyContent: 'space-between' }}>
+          <label key={k} className="delivery-btn" style={{ display: 'flex', alignItems: 'center', gap: 16, padding: 18, cursor: 'pointer', justifyContent: 'space-between' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
               <input type="checkbox" checked={extras[k]} onChange={() => toggle(k)}
                 style={{ width: 18, height: 18, accentColor: 'var(--gold)' }} />
@@ -328,10 +328,10 @@ function Calendar({ start, end, onSet }) {
     <div style={{ border: '1px solid var(--line)', borderRadius: 4, padding: 20, background: 'var(--bg-elev)' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
         <button onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))}
-                style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--fg-dim)', cursor: 'none' }}>← prev</button>
+                style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--fg-dim)', cursor: 'pointer' }}>← prev</button>
         <div style={{ fontFamily: 'var(--mono)', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', color: 'var(--gold)' }}>{monthLabel}</div>
         <button onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() + 1, 1))}
-                style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--fg-dim)', cursor: 'none' }}>next →</button>
+                style={{ fontFamily: 'var(--mono)', fontSize: 12, color: 'var(--fg-dim)', cursor: 'pointer' }}>next →</button>
       </div>
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7,1fr)', gap: 4, fontFamily: 'var(--mono)', fontSize: 9, color: 'var(--fg-mute)', textAlign: 'center', letterSpacing: '0.14em', marginBottom: 4 }}>
         {['MO', 'DI', 'MI', 'DO', 'FR', 'SA', 'SO'].map(w => <div key={w} style={{ padding: '6px 0' }}>{w}</div>)}

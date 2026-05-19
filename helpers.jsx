@@ -116,53 +116,6 @@ function FadeUp({ children, delay = 0, className = '', as: As = 'div', style = {
   );
 }
 
-/* -------- custom cursor (subtle dot + ring) -------- */
-function CustomCursor() {
-  const dotRef = useRef(null);
-  const ringRef = useRef(null);
-  const target = useRef({ x: -100, y: -100 });
-  const ring = useRef({ x: -100, y: -100 });
-  const [hover, setHover] = useState(false);
-
-  useEffect(() => {
-    const onMove = (e) => {
-      target.current.x = e.clientX;
-      target.current.y = e.clientY;
-      if (dotRef.current) {
-        dotRef.current.style.transform = `translate(${e.clientX}px, ${e.clientY}px) translate(-50%,-50%)`;
-      }
-    };
-    const onOver = (e) => {
-      const el = e.target.closest('a, button, .flcard, .fcard, .chip, [data-cursor="hover"]');
-      setHover(!!el);
-    };
-    let raf;
-    const animateRing = () => {
-      ring.current.x += (target.current.x - ring.current.x) * 0.14;
-      ring.current.y += (target.current.y - ring.current.y) * 0.14;
-      if (ringRef.current) {
-        ringRef.current.style.transform = `translate(${ring.current.x}px, ${ring.current.y}px) translate(-50%,-50%)`;
-      }
-      raf = requestAnimationFrame(animateRing);
-    };
-    raf = requestAnimationFrame(animateRing);
-    window.addEventListener('pointermove', onMove);
-    window.addEventListener('pointerover', onOver);
-    return () => {
-      window.removeEventListener('pointermove', onMove);
-      window.removeEventListener('pointerover', onOver);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
-
-  return (
-    <React.Fragment>
-      <div ref={dotRef} className={`cursor ${hover ? 'hover' : ''}`} />
-      <div ref={ringRef} className={`cursor-ring ${hover ? 'hover' : ''}`} />
-    </React.Fragment>
-  );
-}
-
 /* -------- arrow svg used in buttons -------- */
 function ArrowSm({ size = 12 }) {
   return (
@@ -215,6 +168,6 @@ function useParallax(ref, strength = 0.18) {
 /* -------- export -------- */
 Object.assign(window, {
   useInView, useCountUp, useParallax,
-  CountUp, RevealLines, FadeUp, CustomCursor,
+  CountUp, RevealLines, FadeUp,
   ArrowSm, ArrowDiag, Tick, StarGlyph,
 });

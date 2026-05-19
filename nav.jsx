@@ -69,7 +69,7 @@ function Nav({ view, onNavigate }) {
              target="_blank"
              rel="noopener"
              className="nav-wa"
-             data-cursor="hover">
+>
             <WhatsAppIcon />
             <span>WhatsApp</span>
           </a>

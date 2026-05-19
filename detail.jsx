@@ -177,7 +177,7 @@ function Related({ currentId, onNavigate }) {
       {rest.map((c, i) => (
         <FadeUp key={c.id} delay={i * 70}>
           <article onClick={() => { onNavigate('detail', c.id); window.scrollTo(0, 0); }}
-            className="flcard" style={{ cursor: 'none' }}>
+            className="flcard" style={{ cursor: 'pointer' }}>
             <div className="flcard-img" style={{ aspectRatio: '16/10' }}>
               <img src={c.card} alt={c.model} loading="lazy" />
             </div>
@@ -440,7 +440,7 @@ function EngineSoundButton({ car }) {
   uED(() => () => stop(), []);
 
   return (
-    <button className={`detail-sound ${playing ? 'playing' : ''}`} onClick={start} data-cursor="hover">
+    <button className={`detail-sound ${playing ? 'playing' : ''}`} onClick={start}>
       <span className="play">
         {playing
           ? <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" /><rect x="14" y="5" width="4" height="14" /></svg>

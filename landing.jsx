@@ -284,6 +284,12 @@ function Footer({ onNavigate }) {
             </ul>
           </div>
         </div>
+        <div className="footer-credit">
+          <span>Website erstellt von</span>
+          <a href="https://www.sin-digital.com" target="_blank" rel="noopener">
+            <img src="Logo_Sin-Digital.png" alt="Sin Digital" className="footer-credit-logo" />
+          </a>
+        </div>
         <div className="footer-foot">
           <div>© {year} sincarrental ag · alle rechte vorbehalten</div>
           <div style={{ display: 'flex', gap: 24 }}>

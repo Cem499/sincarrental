@@ -65,7 +65,7 @@ function BrandCard({ brand, index, onNavigate }) {
   return (
     <article className="brand-card"
       onClick={() => onNavigate('brand', brand.name)}
-      data-cursor="hover">
+>
       <div className="brand-card-img">
         <img src={brand.heroImage} alt={brand.name} loading="lazy" />
       </div>
